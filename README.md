@@ -1,3 +1,4 @@
+
 # PROYECTO: Mente Sana
 
 ## CATEGORÍA: **AFICIONADO**
@@ -52,3 +53,7 @@ La aplicación sigue una arquitectura **Multiplataforma basada en Expo**, que pe
 1. Clonar el repositorio:
    ```bash
    git clone [https://github.com/tu-usuario/MenteSana.git](https://github.com/tu-usuario/MenteSana.git)
+=======
+# MaizWare
+Hackathon 2026
+>>>>>>> 365e94404e982839b8969451771ae90d1bb811f4
