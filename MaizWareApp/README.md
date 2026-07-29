@@ -1,56 +1,272 @@
-# Welcome to your Expo app 👋
+# MaizWareApp
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+MaizWare es una aplicacion movil de bienestar emocional desarrollada para un contexto de Hackathon Nacional en Nicaragua. El proyecto integra una experiencia en React Native con Expo, una API REST en C# .NET y una base de datos relacional en SQL Server para registrar usuarios, estados de animo, progreso emocional, conversaciones con asistente IA, ejercicios y centros de ayuda.
 
-## Get started
+## Proposito
 
-1. Install dependencies
+La aplicacion busca acompañar a estudiantes, colaboradores o usuarios finales en el seguimiento de su bienestar emocional diario. Permite registrar estados de animo, visualizar progreso semanal, consultar centros de apoyo, acceder a ejercicios de relajacion y conversar con un asistente de bienestar.
 
-   ```bash
-   npm install
-   ```
+## Tecnologias Utilizadas
 
-2. Start the app
+### Frontend - Visual Studio Code
 
-   ```bash
-   npx expo start
-   ```
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- React Hooks
+- React Native Web
+- Expo Vector Icons
+- Expo Linear Gradient
+- Plus Jakarta Sans
+- Servicios HTTP centralizados con `fetch`
+- Arquitectura modular por pantallas, componentes, constantes, contexto y servicios
 
-In the output, you'll find options to open the app in a
+### Backend - Microsoft Visual Studio
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- C# con .NET 10
+- ASP.NET Core Web API
+- Entity Framework Core
+- Controladores RESTful
+- Inyeccion de dependencias
+- CORS configurado para consumo desde Expo
+- OpenAPI para visualizar endpoints
+- Serializacion JSON con proteccion ante ciclos de referencia
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Base de Datos - SQL Server
 
-## Get a fresh project
+- SQL Server Express
+- SQL Server Management Studio
+- Modelo relacional normalizado
+- Llaves primarias y foraneas
+- Relaciones entre usuarios, roles, emociones, registros, ejercicios, chat IA y centros de ayuda
+- Seeders iniciales para datos base
 
-When you're ready, run:
+## Arquitectura General
 
-```bash
-npm run reset-project
+```text
+MaizWareApp/
+  app/
+    login.tsx
+    signup.tsx
+    home.tsx
+    chat.tsx
+    help-centers.tsx
+    ProgressScreen.tsx
+    Profile.tsx
+    RelaxationExercises.tsx
+
+  src/
+    components/
+      features/
+      ui/
+    constants/
+      Colors.ts
+    context/
+      AuthContext.tsx
+      ThemeContext.tsx
+    services/
+      apiClient.ts
+      authService.ts
+      usersService.ts
+      moodEntriesService.ts
+      aiChatService.ts
+      moodStats.ts
+
+MaizWareAPI/
+  Controllers/
+    AuthController.cs
+    UsersController.cs
+    MoodEntriesController.cs
+    AiChatController.cs
+  Models/
+    MaizWareContext.cs
+    User.cs
+    Role.cs
+    Emotion.cs
+    MoodEntry.cs
+    AiConversation.cs
+    AiMessage.cs
+  DTOs/
+    ApiDtos.cs
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Modulos Principales
 
-### Other setup steps
+- Autenticacion: registro e inicio de sesion con correo y contrasena.
+- Usuarios y roles: gestion de perfiles, roles y estado activo.
+- Estados de animo: registro diario con emocion, intensidad, notas y fecha real.
+- Progreso emocional: graficas semanales y observaciones calculadas con datos reales.
+- Chat IA: conversaciones y mensajes persistidos en base de datos.
+- Centros de ayuda: estructura preparada para mapa/directorio de centros de apoyo.
+- Ejercicios: interfaz de ejercicios de respiracion, mindfulness y relajacion.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Diagrama de Base de Datos
 
-## Learn more
+![Diagrama de base de datos MaizWare](./docs/database-diagram.png)
 
-To learn more about developing your project with Expo, look at the following resources:
+## Modelo Relacional
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Tablas principales:
 
-## Join the community
+- `Users`
+- `UserProfiles`
+- `Roles`
+- `UserRoles`
+- `Emotions`
+- `MoodEntries`
+- `JournalEntries`
+- `AiConversations`
+- `AiMessages`
+- `ExerciseCategories`
+- `Exercises`
+- `ExerciseSessions`
+- `HelpCenters`
+- `HelpCenterServices`
+- `Appointments`
 
-Join our community of developers creating universal apps.
+Relaciones destacadas:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Un usuario tiene un perfil.
+- Un usuario puede tener varios roles mediante `UserRoles`.
+- Un usuario puede registrar multiples estados de animo.
+- Cada registro emocional pertenece a una emocion.
+- Un usuario puede tener multiples conversaciones IA.
+- Cada conversacion contiene multiples mensajes.
+- Los centros de ayuda pueden ofrecer multiples servicios.
+- Los usuarios pueden agendar citas con centros de ayuda.
+- Los ejercicios pertenecen a categorias y pueden generar sesiones por usuario.
+
+## Endpoints Principales
+
+### Autenticacion
+
+```http
+POST /api/auth/login
+POST /api/auth/register
+```
+
+### Usuarios
+
+```http
+GET    /api/users
+GET    /api/users/{id}
+POST   /api/users
+PUT    /api/users/{id}
+DELETE /api/users/{id}
+GET    /api/users/roles
+POST   /api/users/{id}/roles
+```
+
+### Estados de Animo
+
+```http
+GET    /api/moodentries/emotions
+GET    /api/moodentries/user/{userId}
+GET    /api/moodentries/{id}
+POST   /api/moodentries
+PUT    /api/moodentries/{id}
+DELETE /api/moodentries/{id}
+```
+
+### Chat IA
+
+```http
+GET    /api/ai-chat/user/{userId}/conversations
+GET    /api/ai-chat/conversations/{conversationId}
+POST   /api/ai-chat/conversations
+POST   /api/ai-chat/conversations/{conversationId}/messages
+PUT    /api/ai-chat/conversations/{conversationId}/close
+DELETE /api/ai-chat/conversations/{conversationId}
+```
+
+## Ejecucion del Proyecto
+
+### 1. Base de Datos
+
+Ejecutar el script SQL de inicializacion en SQL Server Management Studio sobre:
+
+```text
+Server: .\SQLEXPRESS
+Database: MaizWare
+```
+
+### 2. Backend
+
+Abrir `MaizWareAPI` en Microsoft Visual Studio y ejecutar el proyecto.
+
+URLs locales:
+
+```text
+https://localhost:7127
+http://localhost:5042
+```
+
+La cadena de conexion local usa autenticacion integrada de Windows:
+
+```text
+Server=.\SQLEXPRESS;Database=MaizWare;Trusted_Connection=True;TrustServerCertificate=True;
+```
+
+### 3. Frontend
+
+Desde Visual Studio Code, ejecutar:
+
+npm install
+npx expo start -w
+
+Para Android:
+
+npx expo start --android
+
+
+## Configuracion de API en Expo
+
+El cliente HTTP centralizado esta en:
+
+
+src/services/apiClient.ts
+
+
+Rutas configuradas:
+
+Web:     https://localhost:7127/api
+Android: https://10.0.2.2:7127/api
+
+
+## Usuario de Prueba
+Correo: sofia.garcia@email.com
+Contrasena: MaizWare123!
+
+
+Tambien se pueden crear usuarios nuevos desde la pantalla `Sign-up`.
+
+## Calidad y Verificacion
+
+Comandos utilizados para validar el proyecto:
+
+```bash
+npx tsc --noEmit
+npm run lint
+dotnet build
+```
+
+Estado actual:
+
+- Frontend sin errores de TypeScript.
+- Frontend sin errores de lint.
+- Backend compila correctamente.
+- API conectada a SQL Server.
+- Login y registro conectados con la base de datos.
+- Progreso emocional basado en registros reales.
+
+
+## Equipo y Contexto
+
+Proyecto preparado para la presentacion del hackathon, priorizamos:
+
+- Experiencia movil limpia y profesional.
+- Modularidad.
+- Integracion real frontend-backend-base de datos.
+- Escalabilidad para nuevas pantallas y entidades.
+- Codigo mantenible y listo para versionamiento en Git.
